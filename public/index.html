@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YANDEX STRIKE ONLINE — 3D PvP</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="overlay" class="overlay">
+    <div class="panel menu-panel">
+      <div class="eyebrow">ONLINE MULTIPLAYER · SEASON 01</div>
+      <h1>YANDEX <span>STRIKE</span></h1>
+      <p class="subtitle">Тактический 3D PvP-шутер</p>
+      <label for="nickname">ИГРОВОЙ НИК</label><input id="nickname" maxlength="16" placeholder="Твой никнейм" value="Player">
+      <label for="mapSelect">АРЕНА</label>
+      <select id="mapSelect"><option value="urban">URBAN — заброшенный квартал</option><option value="desert">DUST — пустынная база</option><option value="hangar">HANGAR — промышленный комплекс</option></select>
+      <button id="play">ВОЙТИ В БОЙ</button>
+      <div class="menu-foot"><span>WASD — движение</span><span>Мышь — обзор</span><span>ЛКМ — огонь</span><span>1/2/3/4 — выбор купленного оружия · B — магазин</span><span>R — перезарядка · авто при пустом магазине</span><span>CTRL — присесть · 3 быстрых приседания вызывают усталость</span><span>ALT — освободить мышь</span><span>ESC — настройки</span></div>
+      <div id="connectStatus">Подключение к серверу после входа</div>
+      <div class="version">ONLINE BUILD 1.5.0 · THREE.JS</div>
+    </div>
+  </div>
+  <div id="hud" class="hidden">
+    <div class="topline"><div class="brand">YANDEX <b>STRIKE</b><small id="mapName">URBAN</small></div><span id="online">ONLINE: 0</span></div>
+    <div class="stats"><span class="stat-label">HEALTH <b id="hp">100</b></span><span class="stat-label">KILLS <b id="score">0</b></span></div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div><div id="awpScope" class="awp-scope" aria-hidden="true"><div class="scope-lens"></div><div class="scope-reticle"><i></i><i></i><b></b></div><div class="scope-mark top"></div><div class="scope-mark bottom"></div></div><div id="feed"></div>
+    <div id="weaponHud"><b id="weaponName">NO WEAPON</b><span id="ammo">ВЫБЕРИ ОРУЖИЕ В МАГАЗИНЕ (B)</span><small>1 PISTOL · 2 RIFLE · 3 SHOTGUN · 4 AWP · B SHOP · R RELOAD</small></div>
+    <div class="hint">WASD · CTRL — ПРИСЕСТЬ · МЫШЬ · ЛКМ · B — МАГАЗИН · ALT — КУРСОР · ESC — НАСТРОЙКИ</div>
+    <div id="staminaHud" class="stamina-hud"><span>УСТАЛОСТЬ</span><div class="stamina-track"><i id="staminaFill"></i></div></div>
+  </div>
+  <div id="shopOverlay" class="shop-overlay hidden" aria-hidden="true">
+    <section class="shop-panel">
+      <div class="shop-top"><div><div class="settings-eyebrow">YANDEX STRIKE · ARMORY</div><h2>МАГАЗИН ОРУЖИЯ</h2></div><button id="shopClose" type="button">ЗАКРЫТЬ</button></div>
+      <div class="shop-grid">
+        <button type="button" data-shop-weapon="pistol"><b>01 / PISTOL</b><span>Пистолет</span><small>12 / 60 · быстрый выбор</small></button>
+        <button type="button" data-shop-weapon="rifle"><b>02 / RIFLE</b><span>Штурмовая винтовка</span><small>30 / 120 · автоматический огонь</small></button>
+        <button type="button" data-shop-weapon="shotgun"><b>03 / SHOTGUN</b><span>Дробовик</span><small>6 / 36 · ближняя дистанция</small></button>
+        <button type="button" data-shop-weapon="awp"><b>04 / AWP</b><span>Снайперская винтовка</span><small>5 / 25 · оптический прицел</small></button>
+      </div>
+      <p>В начале оружия нет. Выбери и получи оружие в магазине клавишей B.</p>
+    </section>
+  </div>
+  <div id="settingsOverlay" class="settings-overlay hidden" aria-hidden="true">
+    <section class="settings-panel">
+      <div class="settings-eyebrow">YANDEX STRIKE · OPTIONS</div>
+      <h2>НАСТРОЙКИ</h2>
+      <label for="sensitivity">ЧУВСТВИТЕЛЬНОСТЬ МЫШИ <b id="sensitivityValue">2.2</b></label>
+      <input id="sensitivity" type="range" min="0.5" max="5" step="0.1" value="2.2">
+      <p class="settings-note">ALT — освободить мышь. Нажми по игровому полю, чтобы снова захватить курсор.</p>
+      <button id="resumeGame" type="button">ПРОДОЛЖИТЬ</button>
+      <div class="settings-foot">ESC — закрыть настройки · CTRL — присесть · 3 быстрых приседания вызывают усталость</div>
+    </section>
+  </div>
+  <script type="module" src="/game.js"></script>
+<script>document.getElementById("shopClose").addEventListener("click",()=>document.dispatchEvent(new KeyboardEvent("keydown",{code:"Escape"})));</script>
+</body></html>

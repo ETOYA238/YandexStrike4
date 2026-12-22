@@ -1,0 +1,48 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080d14;color:#eaf2ff;font-family:Arial,Helvetica,sans-serif}canvas{display:block;position:fixed;inset:0;z-index:0}#hud{position:relative;z-index:2;pointer-events:none}.crosshair{z-index:4;display:block!important}.overlay{z-index:10}.overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,rgba(22,57,76,.58),rgba(4,9,16,.96)),linear-gradient(130deg,#081421,#101b28)}.panel{width:min(490px,92vw);padding:34px 38px;background:linear-gradient(145deg,rgba(13,27,42,.97),rgba(5,13,22,.98));border:1px solid #31546b;border-radius:15px;box-shadow:0 24px 100px #000b;text-align:left;position:relative}.eyebrow{letter-spacing:4px;color:#55d9ff;font-size:10px;font-weight:800}h1{font-size:38px;letter-spacing:2px;margin:14px 0 4px}h1 span,.brand b{color:#55d9ff}.subtitle{color:#a7bac9;margin:0 0 24px;font-size:14px}.panel label{display:block;font-size:10px;letter-spacing:2px;color:#8da9bb;margin:15px 0 7px;font-weight:bold}input,select,button{width:100%;padding:13px 14px;border-radius:6px;font-size:14px}input,select{background:#07121e;border:1px solid #345168;color:white;outline:none}button{margin-top:19px;border:1px solid #78e5ff;background:linear-gradient(90deg,#24b8e4,#63d9fa);color:#06131b;font-weight:900;letter-spacing:2px;cursor:pointer;box-shadow:0 5px 25px #21bce633}button:hover{filter:brightness(1.13)}.menu-foot{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;margin-top:20px;color:#a8bdca;font-size:11px}.menu-foot span:before{content:'› ';color:#56d9ff;font-weight:bold}#connectStatus{font-size:11px;color:#ffd27a;margin-top:18px;min-height:14px}.version{position:absolute;right:20px;bottom:15px;font-size:9px;letter-spacing:2px;color:#587184}.hidden{display:none!important}.topline{position:fixed;top:19px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-start;font-size:12px;letter-spacing:2px;text-shadow:0 2px 6px #000}.brand{font-weight:900;color:#f1f8ff}.brand small{display:block;color:#9eb7c6;font-size:8px;letter-spacing:3px;margin-top:5px}.topline #online{padding:9px 13px;background:#06111bcc;border:1px solid #34556a;border-radius:5px;color:#a9d9e8}.stats{position:fixed;left:24px;bottom:23px;display:flex;gap:20px;background:#07111ddd;padding:12px 17px;border:1px solid #31516a;border-radius:6px;box-shadow:0 5px 24px #0006}.stat-label{font-size:10px;letter-spacing:2px;color:#91a9b8}.stats b{font-size:19px;color:#65ddff;margin-left:8px}.crosshair{position:fixed;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);filter:drop-shadow(0 1px 3px #000)}.crosshair i{position:absolute;background:#dffaff;box-shadow:0 0 4px #42d9ff}.crosshair i:nth-child(1){width:2px;height:5px;left:8px;top:0}.crosshair i:nth-child(2){width:2px;height:5px;left:8px;bottom:0}.crosshair i:nth-child(3){height:2px;width:5px;left:0;top:8px}.crosshair i:nth-child(4){height:2px;width:5px;right:0;top:8px}.crosshair b{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;left:7.5px;top:7.5px}#feed{position:fixed;right:24px;top:67px;color:#bfefff;font-size:12px;text-align:right;text-shadow:0 2px 5px #000}#weaponHud{position:fixed;right:24px;bottom:21px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding:12px 15px;background:#07111ddd;border:1px solid #31516a;border-radius:6px;text-shadow:0 2px 4px #000}#weaponHud b{color:#55d9ff;font-size:11px;letter-spacing:1.5px}#weaponHud span{font-size:25px;font-weight:800}#weaponHud small{margin:0;color:#9eb3c4;font-size:9px}.hint{position:fixed;left:50%;bottom:27px;transform:translateX(-50%);color:#b8c8d6;font-size:10px;letter-spacing:1px;text-shadow:0 2px 4px #000}
+
+/* 1.2.1: keep the HUD and crosshair above the WebGL canvas */
+#weaponHud,.stats,.topline,#feed,.hint{z-index:3}
+
+/* 1.2.2 — AWP behavior and Standoff-style optical scope */
+#hud.awp-equipped .crosshair{display:none!important}
+.awp-scope{position:fixed;inset:0;z-index:8;display:none;pointer-events:none;overflow:hidden}
+#hud.scoped .awp-scope{display:block}
+.awp-scope .scope-lens{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0,transparent 40.7vmin,rgba(0,0,0,.98) 41.2vmin);}
+.awp-scope:before{content:"";position:absolute;left:50%;top:50%;width:82vmin;height:82vmin;transform:translate(-50%,-50%);border:2px solid rgba(0,0,0,.98);border-radius:50%;box-shadow:0 0 0 100vmax rgba(0,0,0,.985),inset 0 0 24px rgba(0,0,0,.32)}
+.scope-reticle{position:absolute;left:50%;top:50%;width:min(82vmin,82vw);height:min(82vmin,82vw);transform:translate(-50%,-50%);border-radius:50%;overflow:hidden}
+.scope-reticle i{position:absolute;display:block;background:rgba(20,18,16,.92);box-shadow:0 0 1px rgba(255,255,255,.35)}
+.scope-reticle i:first-child{left:calc(50% - .55px);top:0;width:1.1px;height:100%}
+.scope-reticle i:nth-child(2){left:0;top:calc(50% - .55px);height:1.1px;width:100%}
+.scope-reticle b{position:absolute;left:50%;top:50%;width:4px;height:4px;transform:translate(-50%,-50%);border:1px solid rgba(15,15,15,.95);border-radius:50%;background:rgba(255,255,255,.16)}
+.scope-mark{position:absolute;left:50%;width:2px;height:13px;background:#111;transform:translateX(-50%);opacity:.85}
+.scope-mark.top{top:calc(50% - 41vmin)}.scope-mark.bottom{top:calc(50% + 40vmin)}
+
+/* 1.3.0 — settings, crouch stamina and revised controls */
+.settings-overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(2,7,13,.82);backdrop-filter:blur(8px)}
+.settings-panel{width:min(440px,92vw);padding:30px;background:linear-gradient(145deg,#102235,#07111d);border:1px solid #3a647c;border-radius:12px;box-shadow:0 24px 90px #000b}
+.settings-eyebrow{font-size:9px;letter-spacing:3px;color:#55d9ff;font-weight:800}
+.settings-panel h2{margin:12px 0 28px;font-size:27px;letter-spacing:2px}
+.settings-panel label{display:flex;justify-content:space-between;gap:12px;color:#a8bdca;font-size:11px;letter-spacing:1px;font-weight:bold}
+.settings-panel label b{color:#61ddff;font-size:14px}
+.settings-panel input[type=range]{width:100%;margin:18px 0 8px;accent-color:#4bd4f5;cursor:pointer}
+.settings-note,.settings-foot{font-size:11px;line-height:1.5;color:#8da7b8}
+.settings-panel button{margin-top:16px}
+.settings-foot{margin-top:16px;text-align:center}
+.stamina-hud{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:170px;z-index:3;opacity:.82;text-shadow:0 2px 4px #000}
+.stamina-hud span{display:block;text-align:center;font-size:8px;letter-spacing:2px;color:#c1d3df;margin-bottom:5px}
+.stamina-track{height:5px;background:#06111dcc;border:1px solid #78909c66;border-radius:6px;overflow:hidden}
+.stamina-track i{display:block;width:100%;height:100%;background:#66d8bd;transition:width .08s linear,background .15s}
+.stamina-track i.exhausted{background:#e5a14d}
+.stamina-hud.crouching span{color:#72e5c4}
+
+/* 1.3.8 armory overlay */
+.shop-overlay{position:fixed;inset:0;z-index:18;display:grid;place-items:center;background:rgba(2,7,13,.86);backdrop-filter:blur(9px);pointer-events:auto}
+.shop-panel{width:min(760px,94vw);padding:28px;background:linear-gradient(145deg,#102235,#07111d);border:1px solid #3a647c;border-radius:13px;box-shadow:0 24px 90px #000c}
+.shop-top{display:flex;align-items:center;justify-content:space-between;gap:16px}.shop-top h2{margin:10px 0 22px;font-size:26px;letter-spacing:2px}.shop-top button{width:auto;margin:0;padding:10px 14px;font-size:10px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.shop-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:0;padding:16px;text-align:left;background:linear-gradient(145deg,#142c40,#091725);border:1px solid #34546b;color:#eaf5ff;box-shadow:none;letter-spacing:0}.shop-grid button:hover{border-color:#5bdcff;background:#17364b}.shop-grid button b{font-size:10px;letter-spacing:1.6px;color:#55d9ff}.shop-grid button span{font-size:15px;font-weight:800}.shop-grid button small{font-size:10px;color:#9eb3c4;font-weight:400}.shop-grid .knife-card{border-color:#9c7941;background:linear-gradient(145deg,#382c1b,#151a20)}.shop-grid .knife-card b{color:#f0c77b}.shop-panel>p{margin:18px 0 0;color:#91a9b8;font-size:11px;text-align:center}
+@media(max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-panel{max-height:90vh;overflow:auto;padding:20px}}
+
+
+/* 1.4.7 visual pass: restrained cinematic lens shading and color depth. */
+body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 48%,rgba(5,9,13,.12) 78%,rgba(3,6,9,.34) 100%),linear-gradient(180deg,rgba(8,16,22,.08),transparent 22%,transparent 78%,rgba(5,9,13,.13));mix-blend-mode:multiply}
+canvas{filter:saturate(1.075) contrast(1.045) brightness(1.012)}
